@@ -835,16 +835,20 @@ function renderCourses() {
     if (!yearExams.length) continue;
 
     const section = createElement("section", "year-section");
-
     const heading = createElement("div", "year-heading");
-    heading.appendChild(createElement("div", "year-number", String(year)));
+
+    heading.appendChild(
+      createElement("div", "year-number", String(year))
+    );
 
     const headingText = createElement("div");
+
     headingText.appendChild(
       createElement("h2", "", `${year}° anno`)
     );
+
     headingText.appendChild(
-      createElement("p", "", `${yearExams.length} esami disponibili`)
+      createElement("p", "", `${yearExams.length} esami`)
     );
 
     heading.appendChild(headingText);
@@ -879,6 +883,10 @@ function renderCourses() {
       semesterExams.forEach(exam => {
         const card = createElement("article", "course-card");
 
+        card.tabIndex = 0;
+        card.setAttribute("role", "button");
+        card.setAttribute("aria-label", `Apri ${exam.name}`);
+
         card.appendChild(
           createElement("div", "course-icon", exam.icon)
         );
@@ -901,47 +909,37 @@ function renderCourses() {
 
         const footer = createElement("div", "course-footer");
 
-        const pdfCount = exam.pdfs.length;
-
         footer.appendChild(
           createElement(
             "span",
             "pdf-label",
-            `${pdfCount} PDF`
+            `${exam.pdfs.length} PDF`
           )
         );
 
-        if (pdfCount > 0) {
-          const links = createElement("div");
-
-          exam.pdfs.forEach(pdf => {
-            const link = createElement(
-              "a",
-              "pdf-button",
-              pdf.title || "Apri PDF"
-            );
-
-            link.href = pdf.file;
-            link.target = "_blank";
-            link.rel = "noopener noreferrer";
-            link.style.marginLeft = "6px";
-            link.style.marginBottom = "6px";
-
-            links.appendChild(link);
-          });
-
-          footer.appendChild(links);
-        } else {
-          footer.appendChild(
-            createElement(
-              "span",
-              "coming-soon",
-              "In arrivo"
-            )
-          );
-        }
+        footer.appendChild(
+          createElement(
+            "span",
+            "open-course",
+            "Visualizza appunti →"
+          )
+        );
 
         card.appendChild(footer);
+
+        // Apertura dell'esame con il mouse
+        card.addEventListener("click", () => {
+          openExam(exam);
+        });
+
+        // Apertura dell'esame con la tastiera
+        card.addEventListener("keydown", event => {
+          if (event.key === "Enter" || event.key === " ") {
+            event.preventDefault();
+            openExam(exam);
+          }
+        });
+
         grid.appendChild(card);
       });
 
@@ -951,6 +949,106 @@ function renderCourses() {
 
     coursesContainer.appendChild(section);
   }
+}
+
+
+// ==================================================
+// APERTURA DELLA PAGINA INTERNA DELL'ESAME
+// ==================================================
+
+function openExam(exam) {
+  coursesContainer.replaceChildren();
+
+  // Nasconde ricerca e filtri nella pagina dell'esame
+  document.querySelector(".search-panel").style.display = "none";
+  document.querySelector(".filters").style.display = "none";
+
+  const detail = createElement("section", "exam-detail");
+
+  // Pulsante per tornare alla homepage
+  const backButton = createElement(
+    "button",
+    "back-button",
+    "← Torna agli esami"
+  );
+
+  backButton.type = "button";
+
+  backButton.addEventListener("click", () => {
+    document.querySelector(".search-panel").style.display = "";
+    document.querySelector(".filters").style.display = "";
+
+    renderCourses();
+
+    window.scrollTo({
+      top: 0,
+      behavior: "smooth"
+    });
+  });
+
+  detail.appendChild(backButton);
+
+  // Titolo dell'esame
+  detail.appendChild(
+    createElement("h2", "", exam.name)
+  );
+
+  // Informazioni sull'esame
+  detail.appendChild(
+    createElement(
+      "p",
+      "",
+      `${exam.year}° anno · ${exam.semester}° semestre · ${exam.pdfs.length} PDF disponibili`
+    )
+  );
+
+  // Elenco dei documenti
+  const list = createElement("div", "pdf-list");
+
+  if (exam.pdfs.length === 0) {
+    list.appendChild(
+      createElement(
+        "p",
+        "",
+        "Gli appunti di questo esame arriveranno presto."
+      )
+    );
+  } else {
+    exam.pdfs.forEach((pdf, index) => {
+      const item = createElement("div", "pdf-item");
+
+      // Nome del documento
+      item.appendChild(
+        createElement(
+          "span",
+          "",
+          `${index + 1}. ${pdf.title}`
+        )
+      );
+
+      // Pulsante per aprire il PDF
+      const link = createElement(
+        "a",
+        "",
+        "Apri PDF ↗"
+      );
+
+      link.href = pdf.file;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+
+      item.appendChild(link);
+      list.appendChild(item);
+    });
+  }
+
+  detail.appendChild(list);
+  coursesContainer.appendChild(detail);
+
+  window.scrollTo({
+    top: 0,
+    behavior: "smooth"
+  });
 }
 
 filterButtons.forEach(button => {
