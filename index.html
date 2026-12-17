@@ -1,22 +1,798 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Appunti gratuiti di Ingegneria Elettronica, organizzati per anno, semestre ed esame.">
+<title>ElectroNotes | Ingegneria Elettronica Sapienza</title>
+
+<style>
+:root {
+  --primary: #822433;
+  --primary-dark: #571522;
+  --primary-light: #a33c50;
+  --background: #f7f6f8;
+  --surface: #ffffff;
+  --text: #25212a;
+  --muted: #706a74;
+  --border: #e9e5e9;
+  --shadow: 0 10px 35px rgba(35, 20, 28, .07);
+}
+
+body.dark {
+  --background: #17151a;
+  --surface: #252129;
+  --text: #f5f2f5;
+  --muted: #bbb1bc;
+  --border: #413943;
+  --shadow: 0 10px 35px rgba(0, 0, 0, .2);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--text);
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  transition: background .2s, color .2s;
+}
+
+button, input, a {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible {
+  outline: 3px solid #d88b9c;
+  outline-offset: 3px;
+}
+
+header {
+  background: linear-gradient(125deg, #49121f 0%, #822433 65%, #a33c50 100%);
+  color: white;
+  padding: 22px 6% 95px;
+}
+
+nav {
+  max-width: 1200px;
+  margin: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 21px;
+  font-weight: 800;
+  letter-spacing: -.7px;
+}
+
+.brand-icon {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  background: rgba(255,255,255,.15);
+  border: 1px solid rgba(255,255,255,.25);
+  border-radius: 12px;
+  font-size: 24px;
+}
+
+.brand span {
+  color: #f2b9c5;
+}
+
+.theme-toggle {
+  border: 1px solid rgba(255,255,255,.35);
+  background: rgba(255,255,255,.12);
+  color: white;
+  padding: 11px 16px;
+  border-radius: 12px;
+}
+
+.hero {
+  max-width: 1200px;
+  margin: auto;
+  padding-top: 85px;
+}
+
+.badge {
+  display: inline-block;
+  border: 1px solid rgba(255,255,255,.3);
+  background: rgba(255,255,255,.12);
+  border-radius: 30px;
+  padding: 9px 15px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.hero h1 {
+  font-size: clamp(38px, 6vw, 70px);
+  line-height: 1.08;
+  letter-spacing: -2px;
+  margin: 25px 0;
+  max-width: 800px;
+}
+
+.hero h1 span {
+  color: #f1b3c0;
+}
+
+.hero p {
+  max-width: 620px;
+  font-size: 18px;
+  line-height: 1.75;
+  color: #f0dce1;
+}
+
+.hero-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 30px;
+  margin-top: 35px;
+}
+
+.stat strong {
+  display: block;
+  font-size: 28px;
+}
+
+.stat small {
+  color: #ebcbd3;
+}
+
+main {
+  max-width: 1200px;
+  margin: -42px auto 80px;
+  padding: 0 20px;
+  position: relative;
+}
+
+.search-panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 22px;
+  box-shadow: var(--shadow);
+}
+
+.search-panel label {
+  display: block;
+  font-size: 14px;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+.search-panel input {
+  width: 100%;
+  padding: 16px 18px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--background);
+  color: var(--text);
+  font-size: 16px;
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 30px 0 40px;
+}
+
+.filter-btn {
+  border: 1px solid var(--border);
+  border-radius: 30px;
+  padding: 12px 20px;
+  background: var(--surface);
+  color: var(--text);
+  font-weight: 600;
+}
+
+.filter-btn.active {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: white;
+}
+
+.year-section {
+  margin-bottom: 55px;
+}
+
+.year-heading {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 25px;
+}
+
+.year-number {
+  width: 54px;
+  height: 54px;
+  border-radius: 15px;
+  background: var(--primary);
+  color: white;
+  display: grid;
+  place-items: center;
+  font-size: 24px;
+  font-weight: 800;
+}
+
+.year-heading h2 {
+  margin: 0;
+  font-size: 30px;
+  letter-spacing: -.7px;
+}
+
+.year-heading p {
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.semester {
+  margin-top: 30px;
+}
+
+.semester-heading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.semester-heading h3 {
+  margin: 0;
+  font-size: 19px;
+}
+
+.semester-line {
+  height: 2px;
+  flex: 1;
+  background: var(--border);
+}
+
+.course-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 18px;
+}
+
+.course-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 24px;
+  transition: transform .2s, box-shadow .2s;
+}
+
+.course-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow);
+}
+
+.course-icon {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  background: rgba(130,36,51,.12);
+  color: var(--primary-light);
+  border-radius: 13px;
+  font-size: 23px;
+  font-weight: 700;
+  margin-bottom: 18px;
+}
+
+.course-label {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .7px;
+}
+
+.course-card h4 {
+  margin: 10px 0;
+  font-size: 20px;
+}
+
+.course-card p {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.65;
+  min-height: 47px;
+}
+
+.course-footer {
+  border-top: 1px solid var(--border);
+  margin-top: 20px;
+  padding-top: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.pdf-label {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.pdf-button {
+  display: inline-block;
+  text-decoration: none;
+  background: var(--primary);
+  color: white;
+  border-radius: 10px;
+  padding: 10px 14px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.pdf-button:hover {
+  background: var(--primary-dark);
+}
+
+.coming-soon {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 50px 20px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  color: var(--muted);
+}
+
+footer {
+  border-top: 1px solid var(--border);
+  padding: 35px 20px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+footer strong {
+  color: var(--text);
+}
+
+@media (max-width: 600px) {
+  header {
+    padding: 18px 20px 80px;
+  }
+
+  .brand {
+    font-size: 17px;
+  }
+
+  .brand-icon {
+    width: 36px;
+    height: 36px;
+  }
+
+  .theme-toggle {
+    padding: 9px 11px;
+    font-size: 13px;
+  }
+
+  .hero {
+    padding-top: 55px;
+  }
+
+  .hero h1 {
+    letter-spacing: -1px;
+  }
+
+  .hero p {
+    font-size: 16px;
+  }
+
+  .year-heading h2 {
+    font-size: 25px;
+  }
+
+  .course-grid {
+    grid-template-columns: 1fr;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <nav>
+    <div class="brand">
+      <div class="brand-icon">⚡</div>
+      <div>Electro<span>Notes</span></div>
+    </div>
+
+    <button class="theme-toggle" id="themeToggle" type="button">
+      Modalità scura
+    </button>
+  </nav>
+
+  <section class="hero">
+    <div class="badge">Ingegneria Elettronica · Sapienza · Open Source</div>
+
+    <h1>
+      Il tuo prossimo esame<br>
+      <span>inizia da qui.</span>
+    </h1>
+
+    <p>
+      Appunti, formulari ed esercizi gratuiti per la laurea triennale
+      in Ingegneria Elettronica alla Sapienza.
+      Tutto organizzato per anno, semestre ed esame.
+    </p>
+
+    <div class="hero-stats">
+      <div class="stat">
+        <strong id="totalExams">16</strong>
+        <small>Esami</small>
+      </div>
+      <div class="stat">
+        <strong>3</strong>
+        <small>Anni</small>
+      </div>
+      <div class="stat">
+        <strong>6</strong>
+        <small>Semestri</small>
+      </div>
+      <div class="stat">
+        <strong id="totalPDF">0</strong>
+        <small>PDF disponibili</small>
+      </div>
+    </div>
+  </section>
+</header>
+
+<main>
+
+  <section class="search-panel">
+    <label for="searchInput">Cerca tra gli esami</label>
+    <input
+      id="searchInput"
+      type="search"
+      placeholder="Es. Analisi, Elettronica, Fisica..."
+      autocomplete="off"
+    >
+  </section>
+
+  <div class="filters" aria-label="Filtra gli esami per anno">
+    <button class="filter-btn active" data-year="0" type="button">Tutti gli anni</button>
+    <button class="filter-btn" data-year="1" type="button">1° anno</button>
+    <button class="filter-btn" data-year="2" type="button">2° anno</button>
+    <button class="filter-btn" data-year="3" type="button">3° anno</button>
+  </div>
+
+  <div id="courses"></div>
+
+</main>
+
+<footer>
+  <strong>ElectroNotes</strong><br>
+  Un progetto gratuito e open source, creato da studenti per studenti.<br>
+  Progetto indipendente, non ufficiale e non affiliato a Sapienza Università di Roma.<br>
+  Condividi soltanto materiali originali o per cui possiedi i diritti di distribuzione.
+</footer>
+
+<script>
+
+// ==================================================
+// ELENCO ESAMI
+// Modifica questa sezione per aggiungere esami e PDF.
+// ==================================================
+
+const exams = [
+
+  // PRIMO ANNO - PRIMO SEMESTRE
+  {
+    name: "Analisi Matematica I",
+    year: 1,
+    semester: 1,
+    icon: "∫",
+    description: "Limiti, derivate, integrali e successioni.",
+    pdfs: []
+  },
+  {
+    name: "Geometria",
+    year: 1,
+    semester: 1,
+    icon: "◇",
+    description: "Algebra lineare, matrici e geometria.",
+    pdfs: []
+  },
+
+  // PRIMO ANNO - SECONDO SEMESTRE
+  {
+    name: "Chimica",
+    year: 1,
+    semester: 2,
+    icon: "⚗",
+    description: "Fondamenti di chimica generale.",
+    pdfs: []
+  },
+  {
+    name: "Informatica",
+    year: 1,
+    semester: 2,
+    icon: "⌘",
+    description: "Programmazione e algoritmi.",
+    pdfs: []
+  },
+  {
+    name: "Fisica I",
+    year: 1,
+    semester: 2,
+    icon: "Φ",
+    description: "Meccanica e termodinamica.",
+    pdfs: []
+  },
+
+  // SECONDO ANNO - PRIMO SEMESTRE
+  {
+    name: "Analisi Matematica II",
+    year: 2,
+    semester: 1,
+    icon: "∑",
+    description: "Funzioni di più variabili e integrali multipli.",
+    pdfs: []
+  },
+  {
+    name: "Teoria dei Circuiti",
+    year: 2,
+    semester: 1,
+    icon: "ϟ",
+    description: "Analisi delle reti e dei circuiti elettrici.",
+    pdfs: []
+  },
+  {
+    name: "Fisica II",
+    year: 2,
+    semester: 1,
+    icon: "Ψ",
+    description: "Elettromagnetismo e fenomeni fisici.",
+    pdfs: []
+  },
+
+  // SECONDO ANNO - SECONDO SEMESTRE
+  {
+    name: "Elettronica I",
+    year: 2,
+    semester: 2,
+    icon: "▣",
+    description: "Dispositivi e circuiti elettronici.",
+    pdfs: []
+  },
+  {
+    name: "Teoria dei Segnali",
+    year: 2,
+    semester: 2,
+    icon: "∿",
+    description: "Segnali, sistemi e trasformate.",
+    pdfs: []
+  },
+  {
+    name: "Misure Elettriche",
+    year: 2,
+    semester: 2,
+    icon: "Ω",
+    description: "Strumenti e tecniche di misura.",
+    pdfs: []
+  },
+
+  // TERZO ANNO - PRIMO SEMESTRE
+  {
+    name: "Campi Elettromagnetici",
+    year: 3,
+    semester: 1,
+    icon: "◉",
+    description: "Campi e onde elettromagnetiche.",
+    pdfs: []
+  },
+  {
+    name: "Automatica",
+    year: 3,
+    semester: 1,
+    icon: "◎",
+    description: "Sistemi dinamici e controllo.",
+    pdfs: []
+  },
+  {
+    name: "Elettronica Digitale",
+    year: 3,
+    semester: 1,
+    icon: "⊞",
+    description: "Circuiti logici e sistemi digitali.",
+    pdfs: []
+  },
+
+  // TERZO ANNO - SECONDO SEMESTRE
+  {
+    name: "Elettronica II",
+    year: 3,
+    semester: 2,
+    icon: "▤",
+    description: "Circuiti elettronici avanzati.",
+    pdfs: []
+  },
+  {
+    name: "Antenne",
+    year: 3,
+    semester: 2,
+    icon: "⌁",
+    description: "Propagazione e sistemi di antenne.",
+    pdfs: []
+  }
+
+];
+
+// ==================================================
+// FUNZIONAMENTO DEL SITO
+// ==================================================
+
+const coursesContainer = document.getElementById("courses");
+const searchInput = document.getElementById("searchInput");
+const filterButtons = document.querySelectorAll(".filter-btn");
+const themeToggle = document.getElementById("themeToggle");
+
+let selectedYear = 0;
+
+function createElement(tag, className, text) {
+  const element = document.createElement(tag);
+  if (className) element.className = className;
+  if (text !== undefined) element.textContent = text;
+  return element;
+}
+
+function renderCourses() {
+  const query = searchInput.value.trim().toLocaleLowerCase("it");
+  coursesContainer.replaceChildren();
+
+  const filteredExams = exams.filter(exam => {
+    const matchesYear =
+      selectedYear === 0 || exam.year === selectedYear;
+
+    const matchesSearch =
+      exam.name.toLocaleLowerCase("it").includes(query) ||
+      exam.description.toLocaleLowerCase("it").includes(query);
+
+    return matchesYear && matchesSearch;
+  });
+
+  if (filteredExams.length === 0) {
+    coursesContainer.appendChild(
+      createElement(
+        "div",
+        "empty-state",
+        "Nessun esame trovato. Prova un'altra ricerca."
+      )
+    );
+    return;
+  }
+
+  for (let year = 1; year <= 3; year++) {
+    const yearExams = filteredExams.filter(exam => exam.year === year);
+    if (!yearExams.length) continue;
+
+    const section = createElement("section", "year-section");
+
+    const heading = createElement("div", "year-heading");
+    heading.appendChild(createElement("div", "year-number", String(year)));
+
+    const headingText = createElement("div");
+    headingText.appendChild(
+      createElement("h2", "", `${year}° anno`)
+    );
+    headingText.appendChild(
+      createElement("p", "", `${yearExams.length} esami disponibili`)
+    );
+
+    heading.appendChild(headingText);
+    section.appendChild(heading);
+
+    for (let semester = 1; semester <= 2; semester++) {
+      const semesterExams = yearExams.filter(
+        exam => exam.semester === semester
+      );
+
+      if (!semesterExams.length) continue;
+
+      const semesterSection = createElement("div", "semester");
+      const semesterHeading = createElement("div", "semester-heading");
+
+      semesterHeading.appendChild(
+        createElement(
+          "h3",
+          "",
+          semester === 1 ? "Primo semestre" : "Secondo semestre"
+        )
+      );
+
+      semesterHeading.appendChild(
+        createElement("div", "semester-line")
+      );
+
+      semesterSection.appendChild(semesterHeading);
+
+      const grid = createElement("div", "course-grid");
+
+      semesterExams.forEach(exam => {
+        const card = createElement("article", "course-card");
+
+        card.appendChild(
+          createElement("div", "course-icon", exam.icon)
+        );
+
+        card.appendChild(
+          createElement(
+            "div",
+            "course-label",
+            `${exam.year}° anno · ${exam.semester}° semestre`
+          )
+        );
+
+        card.appendChild(
+          createElement("h4", "", exam.name)
+        );
+
+        card.appendChild(
+          createElement("p", "", exam.description)
+        );
+
+        const footer = createElement("div", "course-footer");
+
+        const pdfCount = exam.pdfs.length;
+
+        footer.appendChild(
+          createElement(
+            "span",
+            "pdf-label",
+            `${pdfCount} PDF`
+          )
+        );
+
         if (pdfCount > 0) {
           const links = createElement("div");
- 
+
           exam.pdfs.forEach(pdf => {
             const link = createElement(
               "a",
               "pdf-button",
               pdf.title || "Apri PDF"
             );
- 
+
             link.href = pdf.file;
             link.target = "_blank";
             link.rel = "noopener noreferrer";
             link.style.marginLeft = "6px";
             link.style.marginBottom = "6px";
- 
+
             links.appendChild(link);
           });
- 
+
           footer.appendChild(links);
         } else {
           footer.appendChild(
@@ -27,69 +803,48 @@
             )
           );
         }
- 
+
         card.appendChild(footer);
         grid.appendChild(card);
       });
- 
+
       semesterSection.appendChild(grid);
       section.appendChild(semesterSection);
     }
- 
+
     coursesContainer.appendChild(section);
   }
 }
- 
+
 filterButtons.forEach(button => {
   button.addEventListener("click", () => {
     selectedYear = Number(button.dataset.year);
- 
+
     filterButtons.forEach(btn => {
       btn.classList.toggle("active", btn === button);
     });
- 
+
     renderCourses();
   });
 });
- 
+
 searchInput.addEventListener("input", renderCourses);
- 
+
 themeToggle.addEventListener("click", () => {
   const dark = document.body.classList.toggle("dark");
- 
+
   themeToggle.textContent = dark
     ? "Modalità chiara"
     : "Modalità scura";
 });
- 
+
 document.getElementById("totalExams").textContent = exams.length;
- 
+
 document.getElementById("totalPDF").textContent =
   exams.reduce((total, exam) => total + exam.pdfs.length, 0);
- 
+
 renderCourses();
- 
+
 </script>
 </body>
 </html>
-Come aggiungere i PDF in futuro
-Ho già predisposto il sito per avere più PDF per ogni esame.
-
-Per esempio, quando vorrai caricare tre documenti di Analisi Matematica I, dovrai modificare soltanto il suo elenco pdfs:
-
-
-
-pdfs: [
-  {
-    title: "Appunti",
-    file: "appunti/primo-anno/analisi-1-appunti.pdf"
-  },
-  {
-    title: "Formulario",
-    file: "appunti/primo-anno/analisi-1-formulario.pdf"
-  },
-  {
-    title: "Esercizi",
-    file: "appunti/primo-anno/analisi-1-esercizi.pdf"
-  }
-]
