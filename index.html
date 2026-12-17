@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Appunti Elettronica | Sapienza</title>
+
+<style>
+:root {
+  --rosso: #822433;
+  --scuro: #591522;
+  --sfondo: #f7f5f6;
+  --testo: #252125;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: var(--sfondo);
+  color: var(--testo);
+}
+
+header {
+  background: linear-gradient(135deg, var(--scuro), var(--rosso));
+  color: white;
+  padding: 25px 7% 80px;
+}
+
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+}
+
+.logo {
+  font-size: 20px;
+  font-weight: bold;
+}
+
+.hero {
+  padding: 75px 0 30px;
+  max-width: 850px;
+}
+
+.hero h1 {
+  font-size: clamp(35px, 6vw, 65px);
+  margin-bottom: 20px;
+}
+
+.hero p {
+  font-size: 18px;
+  line-height: 1.7;
+  color: #f1dfe3;
+}
+
+main {
+  max-width: 1200px;
+  margin: -35px auto 70px;
+  padding: 0 20px;
+}
+
+.search {
+  background: white;
+  padding: 20px;
+  border-radius: 15px;
+  box-shadow: 0 10px 30px #00000015;
+}
+
+.search input {
+  width: 100%;
+  padding: 15px;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  font-size: 16px;
+}
+
+.filters {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin: 30px 0;
+}
+
+.filters button {
+  border: 1px solid #ddd;
+  background: white;
+  padding: 12px 20px;
+  border-radius: 30px;
+  cursor: pointer;
+}
+
+.filters button.active {
+  background: var(--rosso);
+  color: white;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+}
+
+.card {
+  background: white;
+  padding: 25px;
+  border-radius: 18px;
+  border: 1px solid #eee;
+  transition: 0.2s;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 30px #00000012;
+}
+
+.card h3 { margin-top: 0; }
+
+.card p {
+  color: #777;
+  line-height: 1.6;
+}
+
+.card a {
+  display: inline-block;
+  background: var(--rosso);
+  color: white;
+  padding: 11px 18px;
+  border-radius: 9px;
+  text-decoration: none;
+  margin-top: 15px;
+}
+
+.card a:hover { background: var(--scuro); }
+
+.year-title {
+  margin: 40px 0 20px;
+}
+
+footer {
+  text-align: center;
+  padding: 35px;
+  color: #777;
+  font-size: 13px;
+}
+
+@media (max-width: 600px) {
+  header { padding: 20px 20px 75px; }
+  .hero { padding-top: 45px; }
+  .logo { font-size: 16px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<nav>
+  <div class="logo">ELETTRONICA / SAPIENZA</div>
+  <div>Open Source</div>
+</nav>
+
+<div class="hero">
+  <h1>Gli appunti giusti.<br>Un esame alla volta.</h1>
+  <p>
+    Appunti, formulari ed esercizi gratuiti per gli studenti
+    di Ingegneria Elettronica della Sapienza.
+    Un progetto creato da studenti, per studenti.
+  </p>
+</div>
+</header>
+
+<main>
+
+<div class="search">
+  <input type="text" id="searchInput"
+  placeholder="Cerca un esame...">
+</div>
+
+<div class="filters">
+  <button class="active" onclick="filterYear(0, this)">Tutti</button>
+  <button onclick="filterYear(1, this)">1° anno</button>
+  <button onclick="filterYear(2, this)">2° anno</button>
+  <button onclick="filterYear(3, this)">3° anno</button>
+</div>
+
+<div id="courses"></div>
+
+</main>
+
+<footer>
+Progetto indipendente, non affiliato ufficialmente alla Sapienza Università di Roma.
+</footer>
+
+<script>
+const exams = [
+  {name:"Analisi Matematica I",year:1,description:"Limiti, derivate e integrali."},
+  {name:"Fisica I",year:1,description:"Meccanica e termodinamica."},
+  {name:"Geometria",year:1,description:"Matrici e algebra lineare."},
+  {name:"Informatica",year:1,description:"Programmazione e algoritmi."},
+
+  {name:"Analisi Matematica II",year:2,description:"Funzioni di più variabili."},
+  {name:"Elettrotecnica",year:2,description:"Circuiti elettrici."},
+  {name:"Elettronica I",year:2,description:"Dispositivi elettronici."},
+  {name:"Teoria dei Segnali",year:2,description:"Segnali e sistemi."},
+
+  {name:"Elettronica II",year:3,description:"Circuiti elettronici avanzati."},
+  {name:"Controlli Automatici",year:3,description:"Sistemi dinamici."},
+  {name:"Telecomunicazioni",year:3,description:"Trasmissione dei segnali."},
+  {name:"Campi Elettromagnetici",year:3,description:"Onde elettromagnetiche."}
+];
+
+let selectedYear = 0;
+
+function renderCourses() {
+  const container = document.getElementById("courses");
+  const search = document.getElementById("searchInput").value.toLowerCase();
+
+  container.innerHTML = "";
+
+  for (let year = 1; year <= 3; year++) {
+    const filtered = exams.filter(exam =>
+      exam.year === year &&
+      (selectedYear === 0 || selectedYear === year) &&
+      exam.name.toLowerCase().includes(search)
+    );
+
+    if (filtered.length === 0) continue;
+
+    const title = document.createElement("h2");
+    title.className = "year-title";
+    title.textContent = year + "° anno";
+    container.appendChild(title);
+
+    const grid = document.createElement("div");
+    grid.className = "grid";
+
+    filtered.forEach(exam => {
+      const card = document.createElement("div");
+      card.className = "card";
+
+      const heading = document.createElement("h3");
+      heading.textContent = exam.name;
+
+      const description = document.createElement("p");
+      description.textContent = exam.description;
+
+      const link = document.createElement("a");
+      link.href = "#";
+      link.textContent = "Appunti in arrivo";
+
+      card.append(heading, description, link);
+      grid.appendChild(card);
+    });
+
+    container.appendChild(grid);
+  }
+}
+
+function filterYear(year, button) {
+  selectedYear = year;
+
+  document.querySelectorAll(".filters button").forEach(btn =>
+    btn.classList.remove("active")
+  );
+
+  button.classList.add("active");
+  renderCourses();
+}
+
+document.getElementById("searchInput")
+  .addEventListener("input", renderCourses);
+
+renderCourses();
+</script>
+
+</body>
+</html>
